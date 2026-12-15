@@ -2,6 +2,9 @@
 
 Challenge 2.1, Machine Learning for Microscopy Hackathon 3.
 
+**Authors:** Miguel Baeza Sánchez, Carmen Vidal Amorós, Jesús Ortiz Perona, José Francisco Cánovas 
+Cerezo, Luís Álvarez Mira, Jorge Reig Calatayud  (University of Alicante)
+
 In two of three PZT series, domain fronts advance 2 to 3 times more readily along ferroelastic lamellae than across them. Reaching that result meant checking the data first: one recorded microscope setting reverses the sign of 23 of the 80 DD frames. This repository finds and corrects that change, runs the lamella test, and predicts where the HH front goes next.
 
 ![DD phase offset](results/DD_summary.png)
