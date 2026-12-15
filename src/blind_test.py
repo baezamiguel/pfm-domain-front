@@ -1,10 +1,12 @@
 """Train on frames 0-19, forecast 20-38, compare with baselines. Model choice was fixed beforehand by validating inside 0-19."""
 
+import os
+
 from hybrid_model import *
 import pickle
 
-m = 20
-js = [4, 9, 18]  # frames 24,29,38
+m = int(os.environ.get("TRAIN_FRAMES", 20))
+js = [4, 9, N - m - 1]  # frames 24,29,38
 
 
 def mask(P, j, s0, area_um2):  # final mask: rank by ensemble, cut at requested remaining area
@@ -15,7 +17,7 @@ def mask(P, j, s0, area_um2):  # final mask: rank by ensemble, cut at requested 
     return o.reshape(s0.shape)
 
 
-R = run(m, N, js, [("GTM", "gbt"), ("GM", "gbt")], Sall, "TEST train 0-19 -> 20-38 (locked: GTM gbt)")
+R = run(m, N, js, [("GTM", "gbt"), ("GM", "gbt")], Sall, f"TEST train 0-{m - 1} -> {m}-{N - 1} (locked: GTM gbt)")
 M, a, P, tp, S, Ap, tru, p = R["GTM", "gbt"]
 s0 = S[-1]
 Pg = R["GM", "gbt"][2]

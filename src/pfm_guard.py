@@ -106,5 +106,11 @@ def main(folder, out):
     return R
 
 
-if __name__ == "__main__":
+def cli():
+    if len(sys.argv) != 3:
+        sys.exit("usage: pfm-guard FOLDER_WITH_IBW OUTPUT_PREFIX")
     main(sys.argv[1], sys.argv[2])
+
+
+if __name__ == "__main__":
+    cli()

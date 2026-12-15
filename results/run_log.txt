@@ -1,6 +1,6 @@
 
 === load_ibw CC
-missing channels: {'AmplitudeTrace', 'PhaseTrace'}
+missing channels: {'PhaseTrace', 'AmplitudeTrace'}
 (81, 256, 256) axis [-44.1 -44.1] quad/inphase 0.168 drift max px [2.10000002 1.40000002] trace/retrace corr 1.0
 metadata fields that vary: ['BaseSuffix', 'StartLineCount', 'TipVoltage', 'SaveImageCount', 'FreeAirDeflection', 'ImageFrameTime', 'LastThreadHandle', 'Time', 'Seconds', 'Inside Temp', 'Outside Temp', 'Planefit Offset 0', 'Flatten Offsets 0', 'Flatten Slopes 0', 'Planefit Offset 1', 'Display Offset 1', 'Planefit Offset 3', 'Display Offset 3', 'frame']
 
@@ -144,6 +144,25 @@ m free, mu 1: rmse 0.294 um2, V0 9.58 V, m 3.47
 m free, mu 1.5: rmse 0.313 um2, V0 5.08 V, m 3.07
 m free, mu 2: rmse 0.328 um2, V0 3.98 V, m 2.80
 
+=== relief_pinning 
+===== HH
+advance probability, steep relief / flat relief: 0.34 CI [0.15 0.61] | shifted [0.54 0.88 1.6 ]
+===== CC
+advance probability, steep relief / flat relief: 0.89 CI [0.74 1.15] | shifted [0.81 1.15 1.53]
+
+=== cc_forecast 
+training frames: 12
+TEST train 0-11 -> 12-38 (locked: GTM gbt)
+  law: Va 3.3 V m 0.0; area pred/true [(np.float64(0.5), np.float64(3.2)), (np.float64(0.0), np.float64(2.7)), (np.float64(0.0), np.float64(1.9))] switched true [np.float64(1.95), np.float64(2.45), np.float64(3.22)]
+  uniform erosion, TRUE area given  [0.32 0.45 0.63]
+  GTM  gbt   FoM / same-area / area ratio [(0.41, 0.41, 2.41), (0.47, 0.49, 2.11), (0.62, 0.65, 1.6)]
+  GM   gbt   FoM / same-area / area ratio [(0.41, 0.35, 2.41), (0.47, 0.46, 2.11), (0.62, 0.63, 1.6)]
+law area RMSE 2.3
+frame 16 FoM model 0.41 | no topo 0.42 | uniform erosion 0.42 hit share 0.42 (chance 0.38) diff CI vs erosion [-0.01  0.  ] vs no topo [-0.01  0.  ]
+frame 21 FoM model 0.47 | no topo 0.47 | uniform erosion 0.47 hit share 0.47 (chance 0.47) diff CI vs erosion [-0.  0.] vs no topo [-0.  0.]
+frame 38 FoM model 0.62 | no topo 0.62 | uniform erosion 0.62 hit share 0.62 (chance 0.62) diff CI vs erosion [-0.  0.] vs no topo [-0.  0.]
+fake-topography FoM mean [0.42 0.47 0.62] max [0.42 0.47 0.62]
+
 === blind_test 
 TEST train 0-19 -> 20-38 (locked: GTM gbt)
   law: Va 5.6 V m 2.3; area pred/true [(np.float64(11.0), np.float64(11.6)), (np.float64(9.5), np.float64(10.6)), (np.float64(7.5), np.float64(8.4))] switched true [np.float64(1.61), np.float64(2.62), np.float64(4.78)]
@@ -179,8 +198,15 @@ AUC 0.83
 === flow_figure 
 streamlines 254 segments 12516
 
+=== direction_test 
+relief correlation, end of CC vs start of DD: 0.83
+CC points crossed in both series, same relief map: along/across ratio 2.93 95% interval [2.37 3.58]
+DD points crossed in both series, same relief map: along/across ratio 1.06 95% interval [0.78 1.49]
+HH advance probability by angle [0.333 0.282 0.214 0.164 0.145 0.066] | ln p = a - b sin^2(angle): b 1.40, R2 0.88
+CC advance probability by angle [0.357 0.309 0.273 0.234 0.163 0.111] | ln p = a - b sin^2(angle): b 1.08, R2 0.92
+DD advance probability by angle [0.238 0.237 0.274 0.273 0.246 0.203] | ln p = a - b sin^2(angle): b 0.09, R2 0.09
+
 === summary_figure 
-streamlines 254 segments 12516
 
 === resistance_map 
 
@@ -196,6 +222,6 @@ hold 4 [12.4 13.8 15.1]
 hold 8 [8.3 8.9 9.2]
 hold 11.5 [7.4 7.7 8. ]
 
-real	5m43.386s
-user	7m23.641s
-sys	0m5.344s
+real	6m19.835s
+user	8m9.448s
+sys	0m6.046s

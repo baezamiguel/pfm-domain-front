@@ -1,5 +1,7 @@
 """Learned stochastic cellular automaton: where the front moves next, from local shape, topography and recent motion."""
 
+import os
+
 import numpy as np, warnings, pickle
 
 warnings.filterwarnings("ignore")
@@ -133,7 +135,7 @@ def erosion(s0, Strue, js):
 
 
 Sall, Tall = steps(C)
-um = (10 / 256) ** 2
+um = float(os.environ.get("PIXEL_UM", 10 / 256)) ** 2
 if __name__ == "__main__":
 
     def run(m, end, js, combos, tag):
