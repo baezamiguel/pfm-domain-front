@@ -1,11 +1,11 @@
 
 === load_ibw CC
-missing channels: {'PhaseTrace', 'AmplitudeTrace'}
+missing channels: {'AmplitudeTrace', 'PhaseTrace'}
 (81, 256, 256) axis [-44.1 -44.1] quad/inphase 0.168 drift max px [2.10000002 1.40000002] trace/retrace corr 1.0
 metadata fields that vary: ['BaseSuffix', 'StartLineCount', 'TipVoltage', 'SaveImageCount', 'FreeAirDeflection', 'ImageFrameTime', 'LastThreadHandle', 'Time', 'Seconds', 'Inside Temp', 'Outside Temp', 'Planefit Offset 0', 'Flatten Offsets 0', 'Flatten Slopes 0', 'Planefit Offset 1', 'Display Offset 1', 'Planefit Offset 3', 'Display Offset 3', 'frame']
 
 === load_ibw DD
-missing channels: {'AmplitudeTrace', 'PhaseTrace'}
+missing channels: {'PhaseTrace', 'AmplitudeTrace'}
 (80, 256, 256) axis [-40.4 -40.4] quad/inphase 0.132 drift max px [2.10000004 2.80000001] trace/retrace corr 1.0
 metadata fields that vary: ['PhaseOffset', 'NapPhaseOffset', 'Initial PhaseOffset', 'BaseSuffix', 'TipVoltage', 'FreeAirDeflection', 'LastThreadHandle', 'Time', 'Seconds', 'Inside Temp', 'Outside Temp', 'Planefit Offset 0', 'Flatten Offsets 0', 'Flatten Slopes 0', 'Display Range 0', 'Planefit Offset 1', 'Display Offset 1', 'Display Range 1', 'Planefit Offset 2', 'Display Offset 2', 'Display Range 2', 'Planefit Offset 3', 'Display Offset 3', 'Display Range 3', 'frame']
 
@@ -105,6 +105,45 @@ along/across ratio 1.10 CI [0.87 1.49] | shifted relief median 1.07 95% [0.89 1.
   time to halve area 76 min
 DD spacing nm [225. 243. 353.] 78 search limits (46.8, 374.4)
 
+=== cc_replication 
+unflagged runs of at least 15 changes: [(np.int64(0), np.int64(38))]
+== CC frames 0-38, zero level moved by 0 of typical signal: old-state fraction 0.81 -> 0.18; pixels not following a single step 0.055
+along/across ratio 2.56 CI [2.05 3.03] | shifted relief median 1.45 95% [0.99 1.84] max 1.90 | front px along 16523 across 80825 blocks 110
+  front speed along: 4.47 nm/min
+  front speed across: 2.10 nm/min
+  time to halve area 14 min
+== CC frames 0-38, zero level moved by -0.2 of typical signal: old-state fraction 0.82 -> 0.22; pixels not following a single step 0.079
+along/across ratio 2.23 CI [1.88 2.65] | shifted relief median 1.46 95% [1.1  1.89] max 1.92 | front px along 20048 across 105795 blocks 110
+  front speed along: 3.40 nm/min
+  front speed across: 1.66 nm/min
+  time to halve area 16 min
+== CC frames 0-38, zero level moved by 0.2 of typical signal: old-state fraction 0.78 -> 0.15; pixels not following a single step 0.038
+along/across ratio 2.26 CI [1.81 2.71] | shifted relief median 1.31 95% [1.03 1.8 ] max 1.92 | front px along 13927 across 59539 blocks 110
+  front speed along: 4.87 nm/min
+  front speed across: 2.98 nm/min
+  time to halve area 14 min
+== CC frames 0-38, levelled with pixels that never change sign: old-state fraction 0.73 -> 0.13; pixels not following a single step 0.017
+along/across ratio 1.94 CI [1.61 2.35] | shifted relief median 1.18 95% [0.75 1.57] max 1.64 | front px along 10850 across 50283 blocks 110
+  front speed along: 6.21 nm/min
+  front speed across: 3.45 nm/min
+  time to halve area 13 min
+
+=== creep_exponent 
+front speed, nm/min: [2.45 4.55 2.85 2.26 0.84 1.24 1.54 2.48 2.42 3.13 2.39 2.06 2.25 2.85
+ 2.65 2.08 2.81 1.87 2.03 1.8  1.58 1.39 1.14 0.68 0.67 0.97 0.95 0.82
+ 1.04 1.   0.8  1.36 1.45 1.24 0.68 1.29 0.81 1.19]
+rank correlation of speed and bias: -0.58
+m = 1, mu 0.25: rmse 0.864 um2, V0 0.000123 V, m 1.00
+m = 1, mu 0.5: rmse 0.847 um2, V0 0.000123 V, m 1.00
+m = 1, mu 1: rmse 0.845 um2, V0 0.000123 V, m 1.00
+m = 1, mu 1.5: rmse 0.845 um2, V0 0.000123 V, m 1.00
+m = 1, mu 2: rmse 0.845 um2, V0 0.000123 V, m 1.00
+m free, mu 0.25: rmse 0.334 um2, V0 8.1e+03 V, m 3.18
+m free, mu 0.5: rmse 0.272 um2, V0 123 V, m 4.12
+m free, mu 1: rmse 0.294 um2, V0 9.58 V, m 3.47
+m free, mu 1.5: rmse 0.313 um2, V0 5.08 V, m 3.07
+m free, mu 2: rmse 0.328 um2, V0 3.98 V, m 2.80
+
 === blind_test 
 TEST train 0-19 -> 20-38 (locked: GTM gbt)
   law: Va 5.6 V m 2.3; area pred/true [(np.float64(11.0), np.float64(11.6)), (np.float64(9.5), np.float64(10.6)), (np.float64(7.5), np.float64(8.4))] switched true [np.float64(1.61), np.float64(2.62), np.float64(4.78)]
@@ -129,6 +168,9 @@ frame 38 switched 0.36 ECE raw 0.105 cal 0.182 Brier raw 0.175 cal 0.211 constan
    raw [(np.float64(0.04), np.float64(0.1), 2508), (np.float64(0.2), np.float64(0.19), 1721), (np.float64(0.39), np.float64(0.29), 839), (np.float64(0.6), np.float64(0.4), 721), (np.float64(0.82), np.float64(0.57), 1289), (np.float64(0.95), np.float64(0.82), 1579)]
    cal [(np.float64(0.04), np.float64(0.07), 1812), (np.float64(0.18), np.float64(0.19), 1438), (np.float64(0.4), np.float64(0.17), 979), (np.float64(0.59), np.float64(0.28), 784), (np.float64(0.81), np.float64(0.4), 946), (np.float64(0.97), np.float64(0.73), 2698)]
 95% CI observed, cal bins [[0.01, 0.08, 0.07, 0.15, 0.26, 0.57], [0.16, 0.28, 0.31, 0.46, 0.57, 0.84]]
+isotonic, frame 24 Brier raw 0.067 corrected 0.089
+isotonic, frame 29 Brier raw 0.116 corrected 0.152
+isotonic, frame 38 Brier raw 0.175 corrected 0.208
 
 === confidence_figure 
 AUC 0.83
@@ -154,6 +196,6 @@ hold 4 [12.4 13.8 15.1]
 hold 8 [8.3 8.9 9.2]
 hold 11.5 [7.4 7.7 8. ]
 
-real	5m42.957s
-user	7m14.607s
-sys	0m5.647s
+real	5m43.386s
+user	7m23.641s
+sys	0m5.344s

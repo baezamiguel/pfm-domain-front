@@ -77,3 +77,18 @@ for _ in range(500):
 ci = np.nanpercentile(bs, [2.5, 97.5], axis=0)
 print("95% CI observed, cal bins", ci[:, 1].round(2).tolist())
 np.savez("conf.npz", r=r, c=c, y=y, ci=ci, m=m, s0=s0, h=H[:20].mean(0))
+
+# second correction, also learned only inside frames 0-19
+from sklearn.isotonic import IsotonicRegression
+
+iso = IsotonicRegression(out_of_bounds="clip").fit(
+    np.concatenate([1 - P1[j][m1] for j in range(8)]),
+    np.concatenate([~S20[12 + j][m1] for j in range(8)]).astype(float),
+)
+for j in (4, 9, 18):
+    y, r = (~Sall[20 + j][m]).astype(float), 1 - P[j][m]
+    print(
+        "isotonic, frame",
+        20 + j,
+        "Brier raw %.3f corrected %.3f" % (((r - y) ** 2).mean(), ((iso.predict(r) - y) ** 2).mean()),
+    )

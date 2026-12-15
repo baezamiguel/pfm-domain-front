@@ -47,6 +47,8 @@ def main():
         ("kinetics",),
         ("lamella_test",),
         ("scales_and_dd_check",),
+        ("cc_replication",),
+        ("creep_exponent",),
         ("blind_test",),
         ("confidence",),
         ("confidence_figure",),
