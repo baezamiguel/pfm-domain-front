@@ -2,8 +2,6 @@
 
 Challenge 2.1, Machine Learning for Microscopy Hackathon 3.
 
-**Team:** nombre del equipo
-
 **Authors:** Miguel Baeza Sánchez, Carmen Vidal Amorós, Jesús Ortiz Perona, José Francisco Cánovas Cerezo, Luís Álvarez Mira, Jorge Reig Calatayud (University of Alicante)
 
 A recorded change in one microscope setting reverses the sign of 23 of the 80 frames in the DD series. This repository finds and corrects that change, measures what guides the domain front in the HH series, and predicts where the front goes next.
