@@ -51,6 +51,8 @@ def main():
         ("creep_exponent",),
         ("relief_pinning",),
         ("cc_forecast",),
+        ("robustness_checks",),
+        ("forecast_controls",),
         ("blind_test",),
         ("confidence",),
         ("confidence_figure",),

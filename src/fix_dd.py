@@ -34,8 +34,8 @@ print(
     % (np.corrcoef(s(X[56]), s(X[57]))[0, 1], np.corrcoef(s(Xc[56]), s(Xc[57]))[0, 1])
 )
 np.savez("DD_fixed.npz", X=Xc.astype(np.float32), V=V, t=t)
-plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False})
-f = plt.figure(figsize=(14, 5.9), constrained_layout=True)
+plt.rcParams.update({"font.size": 13, "axes.spines.top": False, "axes.spines.right": False})
+f = plt.figure(figsize=(14, 5.1), constrained_layout=True)
 g = f.add_gridspec(2, 3, height_ratios=[1.35, 1])
 m = np.percentile(abs(X[56]), 99) * 1e12
 for k, (Z, n) in enumerate(
