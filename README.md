@@ -69,4 +69,4 @@ To try other bias curves, open `demo/index.html` in a browser.
 
 ## Credits
 
-Data: Roger Proksch, [doi.org/10.5281/zenodo.23320089](https://doi.org/10.5281/zenodo.23320089), CC BY 4.0. Earlier work on pinning by ferroelastic walls: [Liu et al. (2021)](https://doi.org/10.1002/adma.202103680). 
+Data: Roger Proksch, [doi.org/10.5281/zenodo.23320089](https://doi.org/10.5281/zenodo.23320089), CC BY 4.0. Earlier work on pinning by ferroelastic walls: [Liu et al. (2021)](https://doi.org/10.1002/adma.202103680). Developed with assistance from Claude (Anthropic)
