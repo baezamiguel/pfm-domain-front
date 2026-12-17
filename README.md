@@ -2,7 +2,7 @@
 
 Challenge 2.1, Machine Learning for Microscopy Hackathon 3.
 
-**Authors:** Miguel Baeza Sánchez, Carmen Vidal Amorós, Jesús Ortiz Perona, José Francisco Cánovas Cerezo, Luís Álvarez Mira, Jorge Reig Calatayud  (University of Alicante)
+**Authors:** Miguel Baeza Sánchez, Carmen Vidal Amorós, Jesús Ortiz Perona, José Francisco Cánovas Cerezo, Luis Álvarez Mira, Jorge Reig Calatayud  (University of Alicante)
 
 In two PZT areas, domain fronts advance 2 to 3 times more readily along ferroelastic lamellae than across them under positive bias. We do not detect this in a later series under negative bias. Seeing this meant checking the data first: one recorded microscope setting reverses the sign of 23 of the 80 DD frames. This repository finds and corrects that change, runs the lamella test, and predicts where the HH front goes next.
 
